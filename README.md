@@ -1,38 +1,31 @@
 # PickPlaces - Backend
 
-Node + Express API. Users and the places each user chose are stored in JSON files inside `data/`.
+API en Node + Express para el proyecto PickPlaces. Guarda los usuarios y los lugares que eligió cada uno en archivos JSON dentro de `data/`.
 
-## Routes
+## Archivos
 
-| Method | Route | What it does |
-|--------|-------|--------------|
-| GET | `/places` | Available places |
-| GET | `/users` | List of users |
-| POST | `/users` | Create a user. Body: `{ "name": "Ana" }` |
-| DELETE | `/users/:userId` | Delete a user and their places |
-| GET | `/users/:userId/places` | Places chosen by a user |
-| POST | `/users/:userId/places` | Add a place. Body: `{ "placeId": "p3" }` |
-| DELETE | `/users/:userId/places/:placeId` | Remove a place |
+- `app.js`: servidor y rutas de la API. Incluye CORS y sirve las imágenes de la carpeta `images/`.
+- `data/places.json`: lugares disponibles.
+- `data/users.json`: usuarios (`id` y `name`).
+- `data/user-places.json`: para cada id de usuario, la lista de ids de lugares que eligió.
 
-## Data files
+## Rutas
 
-- `places.json`: available places
-- `users.json`: users (`id` + `name`)
-- `user-places.json`: for each user id, the list of place ids they chose
+- `GET /places`: lugares disponibles.
+- `GET /users`: lista de usuarios.
+- `POST /users`: crea un usuario. Recibe `{ "name": "Ana" }`. No permite nombres repetidos.
+- `DELETE /users/:userId`: borra un usuario y sus lugares.
+- `GET /users/:userId/places`: lugares elegidos por ese usuario.
+- `POST /users/:userId/places`: agrega un lugar. Recibe `{ "placeId": "p3" }`.
+- `DELETE /users/:userId/places/:placeId`: saca un lugar.
 
-## Run locally
+## Cómo correrlo
 
 1. `npm install`
-2. `npm start` (http://localhost:3000)
+2. `npm start` (queda en http://localhost:3000)
 
-## Deploy on Render
+## Despliegue
 
-1. Upload this project to a GitHub repo.
-2. In Render: New + > Web Service > pick the repo.
-   - Build Command: `npm install`
-   - Start Command: `npm start`
-   - Instance Type: Free
-3. When it is live, open `https://YOUR-SERVICE.onrender.com/places` to check it.
+Está desplegado en Render como Web Service (Build: `npm install`, Start: `npm start`). El front en Vercel consume esta API.
 
-Notes about the free plan: the service sleeps after 15 minutes without requests (about 1 minute to wake up),
-and when it restarts or redeploys the JSON files go back to what is in the repo.
+En el plan gratis, el servicio se duerme tras 15 minutos sin uso y la primera carga puede tardar cerca de 1 minuto. Además, cuando Render lo reinicia, los archivos JSON vuelven a lo que hay en el repositorio.
